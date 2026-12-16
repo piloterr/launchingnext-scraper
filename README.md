@@ -15,8 +15,8 @@ Use it for startup discovery, competitor watch, lead generation, investment sour
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Launching Next Search API](#launching-next-search-api) | `/v2/launchingnext/search` | 1 | List Launching Next startups from a topic keyword or a listing page URL. |
-| [Launching Next Startup API](#launching-next-startup-api) | `/v2/launchingnext/startup` | 1 | Fetch one Launching Next startup, including tagline, website, publish date, and screenshots. |
+| [Launching Next Search API](#launching-next-search-api) | `/v2/launchingnext/search` | 100 | List Launching Next startups from a topic keyword or a listing page URL. |
+| [Launching Next Startup API](#launching-next-startup-api) | `/v2/launchingnext/startup` | 100 | Fetch one Launching Next startup, including tagline, website, publish date, and screenshots. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 List Launching Next startups from a topic keyword or a listing page URL.
 
-`GET | POST https://api.piloterr.com/v2/launchingnext/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/launchingnext/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -176,7 +176,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Fetch one Launching Next startup, including tagline, website, publish date, and screenshots.
 
-`GET | POST https://api.piloterr.com/v2/launchingnext/startup` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/launchingnext/startup` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -325,7 +325,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/launchingnext/search` **1**, `/v2/launchingnext/startup` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/launchingnext/search` **100**, `/v2/launchingnext/startup` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Launching Next API return?
 
