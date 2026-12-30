@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Launching Next Scraper API by Piloterr – scrape Launching Next data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=launchingnext-scraper"><img src="images/banner.png" alt="Launching Next Scraper API by Piloterr – scrape Launching Next data as JSON" width="100%"></a>
 </p>
 
 # Launching Next Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=launchingnext-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Launching Next Scraper API** lets you extract public data from Launching Next as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Launching Next Search API** — List Launching Next startups from a topic keyword or a listing page URL.
-- **Launching Next Startup API** — Fetch one Launching Next startup, including tagline, website, publish date, and screenshots.
+- **Launching Next Search API** — List startups from a Launching Next topic or listing page: name, tagline, page address, website and image, with the address of the next page.
+- **Launching Next Startup API** — Get one Launching Next startup from its URL or slug and id: name, tagline, website, publication date and screenshots, for lead and trend research.
 
 Use it for startup discovery, competitor watch, lead generation, investment sourcing or market research on new products and tools.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Launching Next Search API](#launching-next-search-api) | `/v2/launchingnext/search` | 100 | List Launching Next startups from a topic keyword or a listing page URL. |
-| [Launching Next Startup API](#launching-next-startup-api) | `/v2/launchingnext/startup` | 100 | Fetch one Launching Next startup, including tagline, website, publish date, and screenshots. |
+| [Launching Next Search API](#launching-next-search-api) | `/v2/launchingnext/search` | 100 | List startups from a Launching Next topic or listing page |
+| [Launching Next Startup API](#launching-next-startup-api) | `/v2/launchingnext/startup` | 100 | Get one Launching Next startup from its URL or slug and id |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for startup discovery, competitor watch, lead generation, investment sour
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=launchingnext-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Launching Next Search API
 
-List Launching Next startups from a topic keyword or a listing page URL.
+List startups from a Launching Next topic or listing page: name, tagline, page address, website and image, with the address of the next page.
 
 `GET | POST https://api.piloterr.com/v2/launchingnext/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ List Launching Next startups from a topic keyword or a listing page URL.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Topic keyword, or a Launching Next listing URL. |
+| `query` | string | ✅ | Topic keyword, or the address of a launchingnext.com listing page. |
 
 ### Python example
 
@@ -134,12 +134,21 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "198981",
-      "url": "https://www.launchingnext.com/s/hush-hush/198981/",
-      "name": "Hush Hush",
-      "slug": "hush-hush",
-      "image": "https://www.launchingnext.com/images/ss/2026/hush-hush.jpg",
-      "tagline": "Private dictation for Mac. Your voice never leaves it.",
+      "id": "207656",
+      "url": "https://www.launchingnext.com/s/vberai/207656/",
+      "name": "VberAI",
+      "slug": "vberai",
+      "image": "https://www.launchingnext.com/images/ss/2026/vberai.jpg",
+      "tagline": "AI-Native Game Production Platform for Game Teams",
+      "website": null
+    },
+    {
+      "id": "204973",
+      "url": "https://www.launchingnext.com/s/taxgrid/204973/",
+      "name": "TaxGrid",
+      "slug": "taxgrid",
+      "image": "https://www.launchingnext.com/images/ss/2026/taxgrid.jpg",
+      "tagline": "Get paid for your old tax returns",
       "website": null
     }
   ],
@@ -147,8 +156,8 @@ Example response from the API reference, abridged — real values depend on the 
     "next": "https://www.launchingnext.com/startups/ai/20/",
     "page": 1,
     "per_page": 20,
-    "total_pages": 124,
-    "total_results": 2478
+    "total_pages": 125,
+    "total_results": 2483
   }
 }
 ```
@@ -157,7 +166,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Startups of the page: id, slug, name, tagline, url, website, image. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
@@ -165,7 +174,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].image` | string |  |
 | `results[].tagline` | string |  |
 | `results[].website` | null |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next page address. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -174,7 +183,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Launching Next Startup API
 
-Fetch one Launching Next startup, including tagline, website, publish date, and screenshots.
+Get one Launching Next startup from its URL or slug and id: name, tagline, website, publication date and screenshots, for lead and trend research.
 
 `GET | POST https://api.piloterr.com/v2/launchingnext/startup` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -182,7 +191,7 @@ Fetch one Launching Next startup, including tagline, website, publish date, and 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Launching Next startup URL, or slug/id. |
+| `query` | string | ✅ | Full URL of a Launching Next startup page, or its slug and numeric id separated by a slash. |
 
 ### Python example
 
@@ -272,16 +281,16 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `slug` | string |  |
-| `tags` | any[] |  |
-| `image` | string |  |
-| `tagline` | string |  |
-| `website` | string |  |
-| `screenshots` | string[] |  |
-| `published_on` | string |  |
+| `id` | string | Numeric identifier taken from the page URL. |
+| `url` | string | URL of the Launching Next page. |
+| `name` | string | Name of the startup. |
+| `slug` | string | Slug taken from the page URL. |
+| `tags` | any[] | Tag labels shown on the page; often empty. |
+| `image` | string | Main image URL. |
+| `tagline` | string | One-line pitch. |
+| `website` | string | Website of the startup, from the Visit Website link. |
+| `screenshots` | string[] | Screenshot URLs. |
+| `published_on` | string | Publication date, YYYY-MM-DD. |
 
 ## Code examples in other languages
 
@@ -310,7 +319,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Launching Next plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Launching Next plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=launchingnext-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -326,7 +335,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/launchingnext/search` **100**, `/v2/launchingnext/startup` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/launchingnext/search` **100**, `/v2/launchingnext/startup` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=launchingnext-scraper) for plans.
 
 ### What data does the Launching Next API return?
 
@@ -365,20 +374,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=launchingnext-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=launchingnext-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=launchingnext-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=launchingnext-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Launching Next is a trademark of its respective owner. This repository is not affiliated with or endorsed by Launching Next. Examples are released under the MIT license.</sub>
